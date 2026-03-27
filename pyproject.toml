@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "terminal-test"
+version = "0.1.0"
+description = "Standalone terminal transcript and multi-provider chat prototype."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26",
+  "sounddevice>=0.5.2",
+  "pynput>=1.7.7",
+]
+
+[tool.setuptools.packages.find]
+include = ["terminal_test*"]

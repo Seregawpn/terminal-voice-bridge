@@ -6,7 +6,7 @@ Standalone macOS-focused Python prototype for:
 - `chat`: provider-backed interactive chat with transcript logging
 - `voice-chat`: `Ctrl-N` microphone capture -> STT -> LLM -> audio playback
 
-Поддерживаемые chat providers:
+Supported chat providers:
 
 - OpenAI
 - Gemini
@@ -25,15 +25,15 @@ Prompt profiles:
 
 ## Features
 
-- пишет transcript в JSONL;
-- хранит последний session id;
-- умеет читать последний user input;
-- умеет читать последний shell output;
-- умеет читать последний assistant output;
-- умеет читать активный Terminal по голосовому запросу;
-- умеет очищать шумный terminal UI перед озвучкой;
-- позволяет запускать chat через API key без интеграции в основной продукт;
-- даёт voice loop с `Ctrl-N`, STT и spoken playback.
+- writes transcripts in JSONL;
+- stores the latest session id;
+- can read the latest user input;
+- can read the latest shell output;
+- can read the latest assistant output;
+- can read the active Terminal on voice request;
+- can clean noisy terminal UI before speech output;
+- can run chat through API keys without integrating into the main product;
+- provides a `Ctrl-N` voice loop with STT and spoken playback.
 
 ## What It Does
 
@@ -84,11 +84,11 @@ cp .env.example .env
 cp .env.example .env
 ```
 
-Заполни `.env`:
+Fill in `.env`:
 
 - `LLM_PROVIDER=openai|gemini|grok`
 - `PROMPT_PROFILE=terminal_action_v1`
-- нужный API key:
+- the required API key:
 - `OPENAI_API_KEY`
 - `GEMINI_API_KEY`
 - `XAI_API_KEY`
@@ -106,7 +106,7 @@ For a public repository:
 python3 -m terminal_test.cli chat
 ```
 
-Принудительный provider/model:
+Force a specific provider/model:
 
 ```bash
 python3 -m terminal_test.cli chat --provider openai --model gpt-4.1-mini
@@ -147,7 +147,7 @@ GEMINI_API_KEY=your_key_here
 
 Voice action example:
 
-- say: `Привет, как дела? Отправь это в терминал`
+- say: `Type hello in Terminal`
 - model should emit `terminal_send_text_and_enter`
 - local runtime executes it in `Terminal.app`
 - spoken result comes from the local action outcome
@@ -187,7 +187,7 @@ By default `chat` now uses `terminal_action_v1`, which is closer to the main pro
 python3 -m terminal_test.cli shell
 ```
 
-Запуск CLI внутри wrapper:
+Run a CLI app inside the wrapper:
 
 ```bash
 python3 -m terminal_test.cli shell -- claude
@@ -202,13 +202,13 @@ python3 -m terminal_test.cli last-assistant
 python3 -m terminal_test.cli tail --lines 20
 ```
 
-По умолчанию transcript хранится в:
+By default, transcripts are stored in:
 
 ```text
 terminal-test/.terminal_sessions/
 ```
 
-Структура событий JSONL:
+JSONL event structure:
 
 - `session_started`
 - `user_input`
